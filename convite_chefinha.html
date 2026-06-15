@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convite para Almoço ❤️</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#ffe6ee;
+    overflow:hidden;
+    margin-top:120px;
+}
+
+h1{
+    color:#d63384;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#sim{
+    background:#4CAF50;
+    color:white;
+}
+
+#nao{
+    background:#f44336;
+    color:white;
+    position:absolute;
+}
+
+.opcao{
+    background:#ff69b4;
+    color:white;
+}
+
+.coracao{
+    position:fixed;
+    top:-20px;
+    animation:cair 6s linear infinite;
+    font-size:20px;
+}
+
+@keyframes cair{
+    from{
+        transform:translateY(-20px);
+    }
+    to{
+        transform:translateY(110vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="pergunta">
+    Chefinha, você quer almoçar comigo amanhã? ❤️
+</h1>
+
+<div id="botoes">
+    <button id="sim">Sim ❤️</button>
+    <button id="nao">Não 😜</button>
+</div>
+
+<script>
+
+// Corações caindo
+for(let i=0;i<20;i++){
+    const coracao = document.createElement("div");
+    coracao.className = "coracao";
+    coracao.innerHTML = "❤️";
+
+    coracao.style.left = Math.random()*100 + "vw";
+    coracao.style.animationDelay = Math.random()*6 + "s";
+
+    document.body.appendChild(coracao);
+}
+
+// Botão Não fugindo
+const nao = document.getElementById("nao");
+
+nao.addEventListener("mouseover", () => {
+
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 80);
+
+    nao.style.left = x + "px";
+    nao.style.top = y + "px";
+});
+
+// Clique no Sim
+document.getElementById("sim").onclick = function(){
+
+    document.getElementById("pergunta").innerHTML =
+    "O que você prefere? 🍣🍔";
+
+    document.getElementById("botoes").innerHTML = `
+        <button class="opcao" onclick="escolheu('Sushi 🍣')">
+            Sushi 🍣
+        </button>
+
+        <button class="opcao" onclick="escolheu('McDonald\\'s 🍔')">
+            McDonald's 🍔
+        </button>
+    `;
+}
+
+// Escolha final
+function escolheu(opcao){
+
+    document.body.innerHTML = `
+        <div style="margin-top:150px;">
+            <h1>Ótima escolha, chefinha ❤️</h1>
+
+            <h2>${opcao}</h2>
+
+            <p style="font-size:24px;">
+                Vamo encher o buchinho 😋❤️
+            </p>
+        </div>
+    `;
+}
+
+</script>
+
+</body>
+</html>
